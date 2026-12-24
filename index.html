@@ -15,7 +15,7 @@
     <header class="header">
       <p class="kicker">quinta-feira &middot; 24 de dezembro</p>
       <h1>Minhas <em>tarefas</em></h1>
-      <div class="progress"><span class="progress__fill" style="width:25%"></span></div>
+      <div class="progress"><span class="progress__fill" style="width:0%"></span></div>
     </header>
 
     <form class="add" autocomplete="off">
@@ -23,46 +23,11 @@
       <button class="add__btn" type="button" aria-label="Adicionar tarefa">+</button>
     </form>
 
-    <ul class="tasks">
-      <li class="task">
-        <input class="task__input" type="checkbox" id="t1">
-        <label class="task__label" for="t1">
-          <span class="task__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span>
-          <span class="task__text">Revisar o layout da landing page</span>
-        </label>
-        <button class="task__del" type="button" aria-label="Remover tarefa">&#10005;</button>
-      </li>
-
-      <li class="task">
-        <input class="task__input" type="checkbox" id="t2" checked>
-        <label class="task__label" for="t2">
-          <span class="task__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span>
-          <span class="task__text">Responder os e-mails da manhã</span>
-        </label>
-        <button class="task__del" type="button" aria-label="Remover tarefa">&#10005;</button>
-      </li>
-
-      <li class="task">
-        <input class="task__input" type="checkbox" id="t3">
-        <label class="task__label" for="t3">
-          <span class="task__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span>
-          <span class="task__text">Comprar café e pão</span>
-        </label>
-        <button class="task__del" type="button" aria-label="Remover tarefa">&#10005;</button>
-      </li>
-
-      <li class="task">
-        <input class="task__input" type="checkbox" id="t4">
-        <label class="task__label" for="t4">
-          <span class="task__check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7"/></svg></span>
-          <span class="task__text">Estudar CSS Grid</span>
-        </label>
-        <button class="task__del" type="button" aria-label="Remover tarefa">&#10005;</button>
-      </li>
-    </ul>
+    <!-- adicione as tarefas aqui -->
+    <ul class="tasks"></ul>
 
     <footer class="footer">
-      <span>1 de 4 concluídas</span>
+      <span>0 tarefas</span>
       <button class="clear" type="button">Limpar concluídas</button>
     </footer>
   </main>
