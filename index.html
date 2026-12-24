@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minhas Tarefas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3ebdd;
+    --card:#fdfaf3;
+    --ink:#26221c;
+    --ink-soft:#6b6155;
+    --line:#e2d6c2;
+    --accent:#c8542a;
+    --accent-soft:#efb79e;
+    --moss:#5f7350;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html,body{height:100%}
+
+  body{
+    font-family:"Hanken Grotesk",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 15% -10%, #fbf5ea 0%, transparent 55%),
+      radial-gradient(900px 700px at 110% 120%, #efe2cd 0%, transparent 60%),
+      var(--paper);
+    display:grid;
+    place-items:center;
+    min-height:100vh;
+    padding:32px 20px;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* grão sutil */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:.5;
+    mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+  }
+
+  .card{
+    position:relative;
+    width:min(560px,100%);
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:38px 34px 26px;
+    box-shadow:
+      0 1px 0 #fff inset,
+      0 18px 30px -18px rgba(38,34,28,.45),
+      0 40px 80px -50px rgba(38,34,28,.5);
+    transform:rotate(-.6deg);
+    animation:drop .7s cubic-bezier(.2,.8,.25,1) both;
+  }
+
+  /* o "grampo" no topo do papel */
+  .card::before{
+    content:"";
+    position:absolute;
+    top:-13px;left:50%;
+    transform:translateX(-50%) rotate(1deg);
+    width:120px;height:26px;
+    background:linear-gradient(180deg,#f6c98f,#e2a35c);
+    border:1px solid #c9924d;
+    border-radius:3px;
+    box-shadow:0 3px 6px -3px rgba(0,0,0,.35);
+    opacity:.9;
+  }
+
+  @keyframes drop{
+    from{opacity:0;transform:translateY(-22px) rotate(-3deg)}
+    to{opacity:1;transform:rotate(-.6deg)}
+  }
+
+  header{margin-bottom:8px}
+
+  .kicker{
+    font-size:11px;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    font-weight:600;
+  }
+
+  h1{
+    font-family:"Fraunces",serif;
+    font-weight:600;
+    font-size:clamp(34px,6vw,46px);
+    line-height:1;
+    margin:12px 0 4px;
+    letter-spacing:-.02em;
+  }
+  h1 em{
+    font-style:italic;
+    color:var(--accent);
+    font-weight:500;
+  }
+
+  /* linha progresso */
+  .progress-track{
+    height:3px;
+    background:var(--line);
+    border-radius:99px;
+    margin-top:20px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background:var(--accent);
+    border-radius:99px;
+    transition:width .45s cubic-bezier(.2,.8,.25,1);
+  }
+
+  .add-row{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin:26px 0 6px;
+  }
+
+  #newTask{
+    flex:1;
+    font:inherit;
+    font-size:16px;
+    color:var(--ink);
+    background:transparent;
+    border:none;
+    border-bottom:2px solid var(--line);
+    padding:10px 2px;
+    transition:border-color .25s;
+  }
+  #newTask::placeholder{color:#a89a86}
+  #newTask:focus{outline:none;border-color:var(--accent)}
+
+  .add-btn{
+    flex:none;
+    width:44px;height:44px;
+    border-radius:50%;
+    border:none;
+    cursor:pointer;
+    background:var(--accent);
+    color:#fff;
+    font-size:24px;
+    line-height:1;
+    display:grid;place-items:center;
+    box-shadow:0 8px 16px -8px rgba(200,84,42,.9);
+    transition:transform .18s, background .2s;
+  }
+  .add-btn:hover{background:#b2491f;transform:translateY(-2px) rotate(90deg)}
+  .add-btn:active{transform:scale(.92)}
+
+  ul{list-style:none;margin-top:14px}
+
+  li{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding:13px 4px;
+    border-bottom:1px dashed var(--line);
+  }
+  li.enter{animation:slide .45s cubic-bezier(.2,.8,.25,1) both}
+  @keyframes slide{
+    from{opacity:0;transform:translateX(-14px)}
+    to{opacity:1;transform:none}
+  }
+
+  /* checkbox desenhado à mão */
+  .check{
+    flex:none;
+    width:24px;height:24px;
+    margin-top:1px;
+    border:2px solid var(--ink-soft);
+    border-radius:7px;
+    background:transparent;
+    cursor:pointer;
+    position:relative;
+    transition:border-color .2s, background .2s, transform .15s;
+  }
+  .check:hover{transform:scale(1.08)}
+  .check svg{position:absolute;inset:0;width:100%;height:100%}
+  .check path{
+    fill:none;
+    stroke:#fff;
+    stroke-width:2.6;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    stroke-dasharray:20;
+    stroke-dashoffset:20;
+    transition:stroke-dashoffset .3s ease .05s;
+  }
+  li.done .check{background:var(--moss);border-color:var(--moss)}
+  li.done .check path{stroke-dashoffset:0}
+
+  .text{
+    flex:1;
+    font-size:16.5px;
+    line-height:1.35;
+    position:relative;
+    cursor:pointer;
+    padding-top:1px;
+    word-break:break-word;
+  }
+  .text::after{
+    content:"";
+    position:absolute;
+    left:0;top:52%;
+    height:2px;width:0;
+    background:var(--ink-soft);
+    transition:width .35s cubic-bezier(.2,.8,.25,1);
+  }
+  li.done .text{color:#a89a86}
+  li.done .text::after{width:100%}
+
+  .del{
+    flex:none;
+    border:none;
+    background:transparent;
+    color:#bdb0a0;
+    font-size:19px;
+    line-height:1;
+    cursor:pointer;
+    padding:2px 4px;
+    border-radius:6px;
+    opacity:0;
+    transition:opacity .2s, color .2s, background .2s;
+  }
+  li:hover .del{opacity:1}
+  .del:hover{color:var(--accent);background:#f6e7df}
+
+  .empty{
+    text-align:center;
+    padding:36px 10px 26px;
+    color:var(--ink-soft);
+    font-family:"Fraunces",serif;
+    font-style:italic;
+    font-size:18px;
+  }
+
+  footer{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:20px;
+    padding-top:14px;
+    font-size:12.5px;
+    letter-spacing:.04em;
+    color:var(--ink-soft);
+  }
+  .clear{
+    border:none;
+    background:none;
+    font:inherit;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    cursor:pointer;
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+  .clear:hover{color:var(--accent)}
+  .clear:disabled{opacity:.35;cursor:default;text-decoration:none}
+</style>
+</head>
+<body>
+  <main class="card">
+    <header>
+      <div class="kicker" id="today"></div>
+      <h1>Minhas <em>tarefas</em></h1>
+      <div class="progress-track"><div class="progress-fill" id="bar"></div></div>
+    </header>
+
+    <form class="add-row" id="form" autocomplete="off">
+      <input id="newTask" type="text" placeholder="O que precisa ser feito?" maxlength="120">
+      <button class="add-btn" type="submit" aria-label="Adicionar tarefa">+</button>
+    </form>
+
+    <ul id="list"></ul>
+
+    <footer>
+      <span id="counter">0 tarefas</span>
+      <button class="clear" id="clear" type="button">Limpar concluídas</button>
+    </footer>
+  </main>
+
+<script>
+  const listEl    = document.getElementById('list');
+  const formEl    = document.getElementById('form');
+  const inputEl   = document.getElementById('newTask');
+  const barEl     = document.getElementById('bar');
+  const counterEl = document.getElementById('counter');
+  const clearEl   = document.getElementById('clear');
+
+  const STORE = 'todo.paper.v1';
+  let tasks = JSON.parse(localStorage.getItem(STORE) || '[]');
+  const animated = new Set();
+
+  const save = () => localStorage.setItem(STORE, JSON.stringify(tasks));
+
+  function render(){
+    listEl.innerHTML = '';
+
+    if(!tasks.length){
+      const li = document.createElement('li');
+      li.className = 'empty';
+      li.style.border = 'none';
+      li.textContent = 'Nada por aqui. Aproveite o silêncio.';
+      listEl.appendChild(li);
+    } else {
+      tasks.forEach(t => listEl.appendChild(makeItem(t)));
+    }
+
+    const done = tasks.filter(t => t.done).length;
+    barEl.style.width = tasks.length ? (done / tasks.length * 100) + '%' : '0%';
+    counterEl.textContent = tasks.length
+      ? `${done} de ${tasks.length} concluída${tasks.length > 1 ? 's' : ''}`
+      : '0 tarefas';
+    clearEl.disabled = done === 0;
+  }
+
+  function makeItem(task){
+    const li = document.createElement('li');
+    if(task.done) li.classList.add('done');
+    if(!animated.has(task.id)){ li.classList.add('enter'); animated.add(task.id); }
+
+    const check = document.createElement('button');
+    check.className = 'check';
+    check.type = 'button';
+    check.setAttribute('aria-label', task.done ? 'Desmarcar' : 'Concluir');
+    check.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7"/></svg>';
+
+    const text = document.createElement('span');
+    text.className = 'text';
+    text.textContent = task.text;
+
+    const del = document.createElement('button');
+    del.className = 'del';
+    del.type = 'button';
+    del.setAttribute('aria-label', 'Remover');
+    del.textContent = '✕';
+
+    const toggle = () => { task.done = !task.done; save(); render(); };
+    check.addEventListener('click', toggle);
+    text.addEventListener('click', toggle);
+    del.addEventListener('click', () => {
+      tasks = tasks.filter(t => t.id !== task.id);
+      save(); render();
+    });
+
+    li.append(check, text, del);
+    return li;
+  }
+
+  formEl.addEventListener('submit', e => {
+    e.preventDefault();
+    const value = inputEl.value.trim();
+    if(!value) return;
+    tasks.unshift({ id: Date.now() + Math.random().toString(16).slice(2), text: value, done: false });
+    inputEl.value = '';
+    save(); render();
+  });
+
+  clearEl.addEventListener('click', () => {
+    tasks = tasks.filter(t => !t.done);
+    save(); render();
+  });
+
+  const now = new Date();
+  document.getElementById('today').textContent =
+    now.toLocaleDateString('pt-BR', { weekday:'long', day:'2-digit', month:'long' });
+
+  render();
+</script>
+</body>
+</html>
