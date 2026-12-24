@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minhas Tarefas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="card">
+    <header class="header">
+      <p class="kicker">quinta-feira &middot; 24 de dezembro</p>
+      <h1>Minhas <em>tarefas</em></h1>
+      <div class="progress"><span class="progress__fill" style="width:0%"></span></div>
+    </header>
+
+    <form class="add" autocomplete="off">
+      <input class="add__input" type="text" placeholder="O que precisa ser feito?" maxlength="120" aria-label="Nova tarefa">
+      <button class="add__btn" type="button" aria-label="Adicionar tarefa">+</button>
+    </form>
+
+    <!-- adicione as tarefas aqui -->
+    <ul class="tasks"></ul>
+
+    <footer class="footer">
+      <span>0 tarefas</span>
+      <button class="clear" type="button">Limpar concluídas</button>
+    </footer>
+  </main>
+
+</body>
+</html>
